@@ -1,0 +1,9 @@
+etapa,as_is,to_be,herramienta,responsable
+Decisión de compra,Compras genera la OC según una proyección de ventas.,La OC se dispara solo cuando se juntan las tarjetas de reorden en el tablero (stock ≤ ROP).,Kanban + ROP,Jefe de almacén / Compras
+Cantidad a pedir,"Cantidad estimada ""por si acaso"".",Siempre se pide el lote Q (EOQ) en contenedores completos.,EOQ,Compras
+Registro del proveedor,El agente de seguridad registra los datos en un archivo Excel.,"Registro en el sistema, vinculado a la OC Kanban.",Estandarización,Agente de seguridad CD
+Verificación de la OC,Solo se revisa que la OC esté autorizada y activa.,Se verifica que la cantidad = lote Q de las tarjetas; no se recibe excedente.,Kanban,Encargado de recepción
+Ubicación de la mercadería,"Se deja ""donde haya espacio"" (pasillos, piso, patio).",Ubicación fija por zona ABC; el lote nuevo va detrás del stock antiguo.,Ubicación por zona ABC (apoyo),Recepcionista
+Identificación del lote,Sin fecha de ingreso ni identificación del contenedor.,Se rotula la fecha de ingreso y se coloca 1 tarjeta Kanban por contenedor.,Tarjeta Kanban + PEPS,Recepcionista
+Control del stock,No existe una señal de cuándo reponer.,Tablero Kanban con semáforo verde / amarillo / rojo por SKU.,Tablero Kanban,Almacenero
+Actualización de parámetros,No hay parámetros de reposición.,"Cada mes se recalculan SS, ROP y Q con el consumo real del último periodo.",Mejora continua,Jefe de almacén

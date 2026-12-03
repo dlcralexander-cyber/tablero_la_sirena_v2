@@ -1,0 +1,11 @@
+n,as_is,to_be,responsable,cambio
+1,Proveedor asiste al CD; vigilancia recibe guías y OC y registra datos en Excel,Se mantiene,Agente de seguridad CD,Se mantiene
+2,Encargado de recepción revisa en el sistema que la OC esté autorizada y activa,Se mantiene,Encargado de recepción,Se mantiene
+3,Autoriza su ingreso al almacén para la descarga,Autoriza el ingreso y asigna andén de recepción (1–3) y espacio en Z1,Encargado de recepción,NUEVO
+4,Indica al proveedor cómo descargar,Descarga en Z1 sobre pallet en buen estado; nunca en piso ni pasillo,Recepcionista,NUEVO
+5,Revisa la mercadería y realiza el muestreo,Se mantiene,Recepcionista,Se mantiene
+6,No conforme: consulta con compras o rechaza y devuelve,Además: lo dañado o en merma pasa a Z10 con registro de causa,Recepcionista,NUEVO
+7,"Aprueba la recepción; sello, firma e ingreso al sistema",Se mantiene,Recepcionista,Se mantiene
+8,— (no existe: la mercadería queda donde haya espacio),Asigna zona y posición según clase P-Q y tipo de carga (2.1),Recepcionista / almacenero,NUEVO
+9,— (no existe),Traslada y ubica con el estándar de estiba; registra el código de ubicación,Almacenero,NUEVO
+10,— (no existe),Z1 queda libre: permanencia máxima de 24 h,Supervisor de almacén,NUEVO
