@@ -1,3 +1,4 @@
+
 """
 Carga de datos y cálculo de indicadores. Es la ÚNICA fuente de cifras del tablero:
 Streamlit y Dash leen de aquí, así ambas versiones muestran exactamente lo mismo.
@@ -97,13 +98,19 @@ class General:
     componentes: pd.DataFrame
 
 
-def general() -> General:
+def _logro(asis, tobe_excel, f):
+    """Valor To-Be de un escenario: f = 1 reproduce el Excel, f = 0 deja la situación actual."""
+    return max(asis - (asis - tobe_excel) * f, 0.0)
+
+
+def general(f2: float = 1.0, f3: float = 1.0, f4: float = 1.0) -> General:
+    """f2, f3, f4 = grado de logro de los objetivos 2, 3 y 4 frente a lo planteado en el Excel (1 = 100 %)."""
     d = cargar()
     b = d["base"]
     total = b["inventario_total"]
-    venc_tobe = d["o2_proy"]["vencido"].iloc[-1]                  # dic-26, Obj. 2
-    dan_tobe = d["o4_res"]["valor_danado_tobe"]                    # Obj. 4
-    sinrot_tobe = d["o3_res"]["pct_sin_rotacion_tobe"] * total      # meta 5 % (Obj. 3)
+    venc_tobe = _logro(b["vencido"], d["o2_proy"]["vencido"].iloc[-1], f2)                 # dic-26, Obj. 2
+    dan_tobe = _logro(b["danado"], d["o4_res"]["valor_danado_tobe"], f4)                   # Obj. 4
+    sinrot_tobe = _logro(b["sin_rotacion"], d["o3_res"]["pct_sin_rotacion_tobe"] * total, f3)  # meta 5 % (Obj. 3)
     comp = pd.DataFrame({
         "componente": ["Vencido", "Dañado", "Sin rotación"] * 2,
         "escenario": ["As-Is"] * 3 + ["To-Be"] * 3,
@@ -172,18 +179,21 @@ def evaluacion_economica() -> pd.DataFrame:
 # ----------------------------------------------------------------------------
 # Por objetivo
 # ----------------------------------------------------------------------------
-def eri_semanal() -> pd.DataFrame:
+def eri_semanal(clases=("A", "B", "C")) -> pd.DataFrame:
     c = cargar()["o5_conteos"]
+    c = c[c["clase"].isin(list(clases))]
     # solo conteos ejecutados (los programados sin ejecutar quedan vacíos)
     g = c.groupby("semana").agg(contados=("coincide", "count"), coinciden=("coincide", "sum")).reset_index()
     g["eri"] = g["coinciden"] / g["contados"]
     return g
 
 
-def eri_por_clase() -> pd.DataFrame:
+def eri_por_clase(semana_fin: int = 26, ventana: int = 4) -> pd.DataFrame:
+    """As-Is = conteo base; To-Be = las últimas `ventana` semanas hasta `semana_fin` (por defecto 23 a 26, como el Excel)."""
     d = cargar()
     base = d["o5_base"].assign(eri=lambda x: x["coinciden"] / x["contados"], periodo="As-Is")
-    fin = d["o5_conteos"].query("semana >= 23").groupby("clase")["coincide"].agg(["count", "sum"]).reset_index()
+    c = d["o5_conteos"]
+    fin = c[(c["semana"] > semana_fin - ventana) & (c["semana"] <= semana_fin)].groupby("clase")["coincide"].agg(["count", "sum"]).reset_index()
     fin = fin.rename(columns={"count": "contados", "sum": "coinciden"})
     fin["eri"] = fin["coinciden"] / fin["contados"]
     fin["periodo"] = "To-Be"
